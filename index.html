@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>משימות החתונה – רותם ואיתי</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap">
+<style>
+
+:root{--bg:#FBFBFA;--card:#fff;--ink:#232A3B;--mut:#667086;--line:#e4e7ee;--red:#d6402f;--amb:#a96f00;--soft:#f1f3f8;
+--teal:#1E9E8F;--coral:#F26B5B;--pink:#D75AA0;--indigo:#4A55C8;--gold:#D49A12;--green:#4E9A4E;color-scheme:light}
+:root[data-theme=dark]{--bg:#12151d;--card:#1c2130;--ink:#eceff7;--mut:#9aa4bb;--line:#2c3447;--red:#ff7b69;--amb:#f0bf55;--soft:#242b3d;
+--teal:#3cc6b5;--coral:#ff8a7a;--pink:#f08bc4;--indigo:#8d97ff;--gold:#f0bd45;--green:#7cc97c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,Arial,sans-serif;line-height:1.5;font-size:16px;transition:background .3s,color .3s}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 70px}
+.top{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:76px;height:76px;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--teal);transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Rubik,sans-serif;font-size:1.05rem;font-weight:700}
+.ttl{flex:1;min-width:0}
+h1{font-family:Rubik,Assistant,sans-serif;font-weight:800;font-size:1.9rem;margin:0;letter-spacing:-.01em;line-height:1.2}
+.sub{color:var(--mut);font-size:.95rem}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .25s,background .2s}
+.tbtn:hover{transform:rotate(20deg)}
+.tbtn:focus-visible,.col:focus-visible,.chip:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.tbtn .sun{display:none}:root[data-theme=dark] .tbtn .sun{display:block}:root[data-theme=dark] .tbtn .moon{display:none}
+.ic{flex:none;vertical-align:middle}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;gap:10px;align-items:center}
+.kpi .ki{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--k,var(--ink));flex:none}
+.kpi b{font-family:Rubik,sans-serif;font-size:1.6rem;font-weight:800;line-height:1;display:block}
+.kpi span{color:var(--mut);font-size:.8rem;line-height:1.2;display:block;margin-top:2px}
+.kpi.bad{--k:var(--red)}.kpi.bad b{color:var(--red)}
+.load{display:flex;align-items:flex-end;gap:6px;height:158px;margin:22px 0 6px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}
+.col .n{font-family:Rubik,sans-serif;font-weight:700;font-size:.85rem}
+.col .bar{width:100%;max-width:70px;height:3px;border-radius:8px 8px 3px 3px;background:var(--ink);min-height:3px;opacity:.8;transition:height .8s cubic-bezier(.2,.8,.2,1),opacity .2s,transform .2s}
+.col.late .bar{background:var(--red);opacity:1}
+.col.late.has .bar{animation:pulse 2.2s ease-in-out infinite}
+.col.now .bar{background:var(--teal);opacity:1}
+.col.zero .bar{opacity:.18}
+.col .l{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.col:hover .bar{opacity:1;transform:translateY(-3px)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 14px 0 var(--red)}}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 9px;border-bottom:1px solid var(--line);margin-top:10px;transition:background .3s}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.row:first-child{margin-top:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--ink);padding:7px 16px;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:var(--ink);color:var(--bg)}
+input[type=search]{flex:1;min-width:150px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 11px 4px 12px;border-radius:99px;font:inherit;font-size:.85rem;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:background .2s,transform .15s}
+.chip .ic{color:var(--c,var(--ink))}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.on .ic{color:var(--bg)}
+.chip.tg.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.info{display:flex;gap:10px;align-items:flex-start;border:1px dashed var(--line);border-radius:12px;padding:10px 13px;font-size:.86rem;color:var(--mut);margin:14px 0 0}
+.info .ic{color:var(--amb);margin-top:2px}
+h2{display:flex;align-items:center;gap:9px;font-family:Rubik,Assistant,sans-serif;font-weight:700;font-size:1.25rem;margin:30px 0 10px;scroll-margin-top:140px}
+h2 small{font-family:Assistant;font-weight:600;color:var(--mut);font-size:.8rem;background:var(--soft);border-radius:99px;padding:1px 9px}
+h2.over{color:var(--red)}h2 .ic{color:var(--c,var(--ink))}
+.task{position:relative;display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 12px;margin-bottom:7px;border-inline-start:5px solid var(--c);transition:opacity .3s,transform .2s,box-shadow .2s}
+.task:hover{transform:translateX(-2px);box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.task.in{animation:up .35s both;animation-delay:calc(var(--i)*22ms)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chk{appearance:none;-webkit-appearance:none;margin:3px 0 0;width:22px;height:22px;border-radius:7px;border:2px solid var(--mut);flex:none;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.chk::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);margin-top:-2px;transition:transform .2s}
+.chk:checked{background:var(--teal);border-color:var(--teal);animation:pop .35s}
+.chk:checked::after{transform:rotate(45deg) scale(1)}
+.chk:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+@keyframes pop{50%{transform:scale(1.25)}}
+.task.done{opacity:.5}.task.done .t{text-decoration:line-through;text-decoration-color:var(--mut)}
+.task.gone{opacity:0;transform:scale(.97)}
+.b{flex:1;min-width:0}
+.t{font-weight:700;unicode-bidi:plaintext}
+.nt{color:var(--mut);font-size:.88rem;unicode-bidi:plaintext}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:5px;font-size:.8rem;color:var(--mut);align-items:center}
+.meta .d{display:inline-flex;gap:4px;align-items:center}
+.meta .d.late{color:var(--red);font-weight:700}.meta .d.soon{color:var(--amb);font-weight:700}
+.meta .cat{display:inline-flex;gap:4px;align-items:center;color:var(--c)}
+.empty{color:var(--mut);padding:36px;text-align:center}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:1.5rem}.ring{width:62px;height:62px}.load{gap:3px}.col .l{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.tb{display:flex;gap:8px;align-items:center;flex:none}
+.top{flex-wrap:wrap}
+.sync{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:.78rem;cursor:pointer}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.sync.ok i{background:var(--green)}.sync.saving i{background:var(--gold);animation:pulse 1.2s infinite}.sync.err i,.sync.auth i{background:var(--red)}
+.tbtn.on{background:var(--ink);color:var(--bg)}
+.act{display:none;gap:6px;margin-top:7px}
+.editing .act{display:flex}
+.act button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:2px 11px;font:inherit;font-size:.78rem;cursor:pointer}
+.act .del{color:var(--red)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:20px;max-width:460px;width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{font-family:Rubik,Assistant,sans-serif;margin:0 0 6px}
+.f{display:block;margin-top:11px;font-size:.85rem;color:var(--mut)}
+.f input,.f select,.f textarea{width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.f textarea{min-height:64px;resize:vertical}
+.btns{display:flex;gap:8px;margin-top:16px;justify-content:flex-start}
+.btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.help{font-size:.82rem;color:var(--mut);line-height:1.6;margin:8px 0 0}
+.help ol{margin:4px 0 0;padding-inline-start:20px}
+#toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:20}
+#toast.on{display:flex}
+#toast button{background:none;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+ <div class="top">
+  <div class="ring" aria-label="אחוז משימות שהושלמו"><svg width="76" height="76" viewBox="0 0 76 76" fill="none" stroke-width="7" stroke-linecap="round"><circle class="bg" cx="38" cy="38" r="31"/><circle class="fg" id="rfg" cx="38" cy="38" r="31" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b id="rpc">0%</b></div>
+  <div class="ttl"><h1>משימות החתונה</h1><div class="sub">רותם ואיתי · יום שלישי 15.06.2027 · האחוזה, בית חנן</div></div>
+  <div class="tb">
+   <button class="sync" id="sync" title="הגדרות סנכרון"><i></i><span id="syncT">במכשיר בלבד</span></button>
+   <button class="tbtn" id="editBtn" aria-label="מצב עריכה" title="מצב עריכה"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></svg></button>
+   <button class="tbtn" id="theme" aria-label="החלפה בין מצב בהיר לכהה" title="מצב כהה / בהיר">
+    <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>
+    <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+   </button>
+  </div>
+ </div>
+ <div class="kpis" id="kpis"></div>
+ <div class="load" id="load" aria-label="מספר משימות לכל חודש"></div>
+ <div class="tools">
+  <div class="row">
+   <div class="seg" id="view"><button data-v="m" class="on">לפי חודשים</button><button data-v="c">לפי תחומים</button></div>
+   <input type="search" id="q" placeholder="חיפוש משימה…" aria-label="חיפוש משימה">
+   <button class="chip tg" id="hideDone">הסתר בוצעו</button>
+   <button class="chip" id="addBtn">+ משימה חדשה</button>
+  </div>
+  <div class="row" id="cats"></div>
+ </div>
+ <div class="info" id="info"></div>
+ <div id="list"></div>
+</div>
+
+<dialog id="ed">
+ <form method="dialog" id="edf">
+  <h3 id="edT">משימה</h3>
+  <label class="f">תחום<select id="fc"></select></label>
+  <label class="f" id="fnw" hidden>שם התחום החדש<input id="fn"></label>
+  <label class="f">משימה<input id="ft" required></label>
+  <label class="f">תאריך יעד<input id="fd" type="date" required></label>
+  <label class="f">הערה<textarea id="fnote"></textarea></label>
+  <div class="btns"><button class="btn p" id="fsave" value="save">שמירה</button><button class="btn" value="cancel" formnovalidate>ביטול</button></div>
+ </form>
+</dialog>
+
+<dialog id="sd">
+ <form method="dialog" id="sdf">
+  <h3>סנכרון בין מכשירים</h3>
+  <div class="help">הסימונים והעריכות נשמרים בקובץ state.json בריפו, ונראים בכל מכשיר. כדי לכתוב לריפו צריך טוקן, שנשמר רק בדפדפן הזה.</div>
+  <label class="f">ריפו (שם משתמש/שם ריפו)<input id="sr" dir="ltr"></label>
+  <label class="f">טוקן GitHub<input id="stk" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…"></label>
+  <div class="help">יצירת טוקן:
+   <ol>
+    <li>GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
+    <li>Repository access: Only select repositories, ובחר את ריפו הלוח.</li>
+    <li>Permissions, Repository permissions, Contents: Read and write.</li>
+    <li>העתק את הטוקן והדבק כאן. עושים את זה פעם אחת בכל מכשיר.</li>
+   </ol></div>
+  <div class="btns"><button class="btn p" value="save">שמירה וחיבור</button><button class="btn" value="clear" formnovalidate>ניתוק</button><button class="btn" value="cancel" formnovalidate>סגירה</button></div>
+ </form>
+</dialog>
+<div id="toast"><span id="toastT"></span><button id="undo">ביטול</button></div>
+
+<script>
+const REPO_DEFAULT="itaitunik-lang/wedding-tasks";
+const WEDDING="2027-06-15";
+const SEED=[["s01","צילום","לעבור על חוזה גיל ורון: כוח עליון ושימוש בתמונות והדפסה","2026-12-28","","המלצה"],
+["s02","אולם ואירוח","לוודא אישור בכתב מהאחוזה לכל ספק: גיל ורון, Lumè, TU L'art, הייפ מיוזיק, שוקו מגנטים, דנה צמות (שיער) ושחר לוי (איפור)","2026-12-28","לפי סעיף 11 אין לחתום או לשלם לפני אישור בכתב, יחד עם טופס נהלי עבודה. רוב הספקים כבר שולם להם.","הסכם"],
+["s03","אולם ואירוח","להעביר לכל ספק את טופס האישור של האחוזה ולאסוף אותו חתום","2027-01-15","אחרי שהאחוזה תשלח את הפורמט. כולל טופס נהלי עבודה.","הסכם"],
+["s04","אולם ואירוח","לספור ספקים: 8 מנות חינם, כל מנה נוספת ₪200","2027-05-31","יש כבר 7–9 ספקים: דיג׳יי, סקסופון, 2 צלמים, וידאו, מגנטים, מעצבת, איפור ועוד.","הסכם"],
+["s05","אולם ואירוח","פגישת הפקה עם מנהל האירוע ואחראית ההפקה","2027-05-25","בצהריים, לא ביום שישי.","הסכם"],
+["s06","אולם ואירוח","למסור לאחוזה ספירת אורחים סופית בכתב","2027-06-08","7 ימים לפני האירוע, לא פחות מ-300.","הסכם"],
+["s07","אולם ואירוח","לשלם על תוספת אורחים (אם יש) בהעברה עד יום לפני","2027-06-14","או צ׳ק דחוי ל-4 ימים אחרי האירוע.","הסכם"],
+["s08","אולם ואירוח","חום יוני: צל, מאווררים, מים קרים ושמשיות לקבלת הפנים","2027-02-13","","המלצה"],
+["s09","אולם ואירוח","ביטוח אירוע וכיסוי לביטול (₪173,100 בסיכון)","2027-01-15","","המלצה"],
+["s10","אוכל ובר","לסגור עלות יין וקוקטיילים: עמדת יין באחוזה מול יין מסטופ מרקט, והאם קוקטיילים מוגשים כל הערב","2027-01-15","שתי סוגיות פתוחות באקסל הספקים. לבדוק מול האחוזה אם מותר להביא יין חיצוני (בר ZED כלול בהסכם).","אקסל"],
+["s11","אוכל ובר","קייאק פירות: לבדוק אפשרות ועלות","2027-02-15","רשום באקסל. אי אפשר להביא ספקי מזון חיצוניים, רק דרך פרלה וג׳וזף.","אקסל"],
+["s12","אוכל ובר","טעימת קייטרינג פרלה וג׳וזף באחוזה, 18:30, עד 6 אנשים. בטעימה בוחרים תפריט, מנות ילדים, מנות מיוחדות וגלאט","2027-05-04","נקבעה עם ניצן. ילדים 3–7 חצי מחיר, עד גיל 3 חינם (עד 10 ילדים). גלאט: עד 10 מנות, ₪120 נוספים. שדרוגים בלי תוספת: עמדה נוספת בקבלת פנים, עוגות שמרים חמות, תופסת לקינוחים, צ׳יסרים לרחבה.","מייל + הסכם"],
+["s13","מוזיקה וריקודים","פגישת מוזיקה עם HYPE (הם יצרו קשר כשלושה שבועות לפני)","2027-05-25","","מייל"],
+["s14","מוזיקה וריקודים","לבחור שיר חופה","2027-03-15","אין ריקוד ראשון. להקות וזמרים אסורים בזמן הריקודים.","הסכם"],
+["s15","תכנון וניהול","פגישת תיאום סופית עם TU L'art","2027-05-10","עיצוב, צבעים וקונספט","המלצה"],
+["s16","תכנון וניהול","פגישת תיאום סופית עם גיל ורון","2027-05-12","","המלצה"],
+["s17","תכנון וניהול","פגישת תיאום סופית עם Lumè concepts","2027-05-14","","המלצה"],
+["s18","תכנון וניהול","פגישת תיאום סופית עם שוקו מגנטים","2027-05-17","","המלצה"],
+["s19","תכנון וניהול","פגישת תיאום סופית עם דנה צמות (שיער)","2027-05-19","","המלצה"],
+["s20","תכנון וניהול","פגישת תיאום סופית עם שחר לוי (איפור)","2027-05-20","","המלצה"],
+["s21","מגנטים","לבחור מסגרת למגנטים עם שוקו מגנטים","2027-02-15","סוגיה פתוחה באקסל. הספק סגור, ₪3,000.","אקסל"],
+["s22","לבוש וטיפוח","שמלת כלה: לבחור, להזמין ולתפור","2027-01-31","נדחה לינואר. תפירה לוקחת 4–6 חודשים. אל תזמינו משם מאלי אקספרס.","אקסל"],
+["s23","לבוש וטיפוח","איפור ושיער: להעביר יתרה ולקבוע ניסיון","2027-04-15","סגור ב-₪7,550, שולם ₪500.","אקסל"],
+["s24","לבוש וטיפוח","נעליים, תכשיטים, הינומה","2027-04-15","","המלצה"],
+["s25","לבוש וטיפוח","מדידה אחרונה לשמלה","2027-05-25","","המלצה"],
+["s26","לבוש חתן","חליפת חתן: לבחור ולהזמין","2027-02-28","פתוח באקסל הספקים.","אקסל"],
+["s27","לבוש חתן","תיקונים ומדידה אחרונה","2027-05-15","","המלצה"],
+["s28","קידושין וטקס","לסגור רב ואת כל פרטי החופה: אופן הטקס, כתובה כן או לא ועוד","2027-01-31","","המלצה"],
+["s29","קידושין וטקס","לכתוב נאום חופה","2027-05-01","","המלצה"],
+["s30","הזמנות ואורחים","אישור סופי של רשימת המוזמנים (מינימום 300 מבוגרים בהסכם), לפני שסוגרים חברת אישורי הגעה","2027-02-28","עודכנה משמעותית בדצמבר. הקובץ ״רשימת_מוזמנים_משודרגת״ בתיקיית חתונה.","הסכם"],
+["s31","הזמנות ואורחים","לתכנן ולעצב את ה-Save the Date","2026-12-31","החתונה ביום שלישי, אורחים צריכים זמן.","המלצה"],
+["s32","הזמנות ואורחים","להפיץ את ה-Save the Date","2027-01-15","","המלצה"],
+["s33","הזמנות ואורחים","להשלים אתר חתונה","2027-03-31","נדחה למרץ. אישורי הגעה לא דרך האתר אלא דרך ספק אישורי הגעה.","Drive"],
+["s34","הזמנות ואורחים","לעצב ולשלוח הזמנות","2027-04-15","","המלצה"],
+["s35","הזמנות ואורחים","לוודא שחברת אישורי ההגעה מבצעת סבב טלפונים לאישורי הגעה","2027-05-15","","המלצה"],
+["s36","הושבה","תרשים הושבה במערכת אייפלן של האחוזה","2027-05-20","","הסכם"],
+["s37","הסעות ולינה","לסגור הסעות (באקסל ₪3,000, בבדיקה) ונקודות איסוף","2027-05-01","לסגור באפריל או מאי, אחרי שיהיה ברור כמה אורחים מגיעים מאזור המרכז וצריכים הסעה.","אקסל"],
+["s38","הסעות ולינה","לסגור איפה ישנים הזוג אחרי החתונה","2027-04-01","לא סוגרים לינה לאורחים שמגיעים מרחוק.","המלצה"],
+["s39","ירח דבש וחופשות","לבקש חופשת חתונה בצבא","2027-01-15","","המלצה"],
+["s40","ירח דבש וחופשות","לבדוק מתי רותם יכולה לפי החוק להוציא דרכון חדש (התוקף שלה באוקטובר) ולהוציא אותו","2027-01-31","הרבה מדינות דורשות תוקף של חצי שנה לפחות ביעד. לבדוק גם את תוקף הדרכון של איתי.","המלצה"],
+["s41","ירח דבש וחופשות","לבחור יעד ולהזמין טיסות ומלון","2027-02-15","לא מצאתי הזמנות לירח דבש. ההזמנות למדריד באוקטובר היו לטיול אחר.","המלצה"],
+["s42","טבעות ומתנות","טבעות נישואין","2027-03-15","אל תזמינו מאלי אקספרס.","המלצה"],
+["s43","טבעות ומתנות","מתנות לאורחים","2027-05-01","רק לאורחים, לא לעדים ולא להורים.","המלצה"],
+["s44","AliExpress","להזמין עיצוב ואקססוריז (שלטים, ספר אורחים, פינת צילום)","2027-03-16","אסור באחוזה: זיקוקים, אבוקות, קונפטי ועלי כותרת, קנס ₪2,000 לכל פריט.","הסכם"],
+["s45","AliExpress","לבדוק מה הגיע ולהשלים חסרים","2027-04-15","חייב לקרות לפני שאר ההכנות, כדי שיישאר זמן להזמין שוב.","המלצה"],
+["s46","תכנון וניהול","לעקוב אחר תשלומים: סה״כ ספקים ₪223,350, שולם ₪40,920","2027-01-15","הגיליון ״אקסל ספקים״ מתעדכן עם כל תשלום.","אקסל"],
+["s47","תכנון וניהול","לשלם אקו״ם ישירות (חובה)","2027-06-01","","הסכם"],
+["s48","תכנון וניהול","לוח זמנים ליום האירוע, רשימת טלפונים ואחראי לוגיסטיקה","2027-05-31","","המלצה"],
+["s49","תכנון וניהול","מעטפות לספקים ליום האירוע","2027-06-10","","המלצה"],
+["s50","יום האירוע","הקמות לא לפני 8:00. פירוק עד שעה וחצי אחרי הסוף, אחרת ₪800 לחצי שעה","2027-06-15","האירוע מסתיים עד 02:30. כל שעה נוספת ₪5,500.","הסכם"],
+["s51","יום האירוע","לשלם ₪8,200 לגיל ורון","2027-06-15","","מייל"],
+["s52","יום האירוע","לשלם ₪7,000 ללומה (וידאו)","2027-06-15","לפי החוזה אין מקדמה והתשלום המלא ביום האירוע.","חוזה"],
+["s53","אחרי החתונה","לשלם על אורחי רזרבה ועלייה בכמות עד 3 ימים אחרי","2027-06-18","","הסכם"],
+["s54","תכנון וניהול","לוודא כיסוי בחשבון לצ׳ק הדחוי ₪138,480 לאחוזה (תאריך 19.06.2027)","2027-06-10","הצ׳ק כבר נמסר באחוזה.","הסכם"],
+["s55","אחרי החתונה","תמונות ואלבום","2027-07-15","מכתבי תודה לא יוצאים. חברת אישורי ההגעה שולחת הודעת תודה יום למחרת.","המלצה"],
+["s56","הזמנות ואורחים","לסגור ספק אישורי הגעה (למשל WiWi)","2027-03-15","כנראה ספק חיצוני ולא פלטפורמה עצמאית. לכלול בהתקשרות הודעת תודה שנשלחת יום אחרי החתונה.","המלצה"],
+["s57","תכנון וניהול","לבדוק איזו פלטפורמה הכי נגישה לאורחים להעביר לנו כסף (ביט, פייבוקס או אחרת) ולהכניס אותה להזמנה ולאתר","2027-03-31","","המלצה"],
+["s58","תכנון וניהול","לבנות תחזית כלכלית: הוצאות לספקים מול הכנסה צפויה ממתנות","2027-02-28","","המלצה"],
+["s59","אחרי החתונה","לשבת שלושה ימים אחרי החתונה, לסכם את המתנות שהתקבלו ולסגור את כל העברות התשלומים שנשארו","2027-06-18","","המלצה"]];
+const P={
+"אולם ואירוח":"M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6",
+"אוכל ובר":"M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v7M8 21h8",
+"הושבה":"M7 4h10v7H7zM5 11h14M7 11v9M17 11v9",
+"צילום":"M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
+"מוזיקה וריקודים":"M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+"מגנטים":"M6 3v8a6 6 0 0 0 12 0V3h-4v8a2 2 0 0 1-4 0V3zM6 7h4M14 7h4",
+"עיצוב ופרחים":"M12 10a2.2 2.2 0 1 0 0 .01M12 7.8c-2-3-5-2-4.5 1M12 7.8c2-3 5-2 4.5 1M9.8 12c-3 0-3.5 3-.7 3.2M14.2 12c3 0 3.500 3 .7 3.200M12 14.200V21",
+"לבוש וטיפוח":"M12 3l1.9 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900zM19 17v4M17 19h4",
+"לבוש חתן":"M12 7a2 2 0 1 0-2-2M12 7v2l9 6a1.500 1.500 0 0 1-.8 2.700H3.800A1.500 1.500 0 0 1 3 15l9-6",
+"טבעות ומתנות":"M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9 6l3-3 3 3-3 3z",
+"קידושין וטקס":"M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z",
+"הזמנות ואורחים":"M3 6h18v12H3zM3 7l9 7 9-7",
+"הסעות ולינה":"M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3M8.500 14h.01M15.500 14h.01",
+"תכנון וניהול":"M9 4h6v3H9zM7 5.500H6v15.500h12V5.500h-1M9 12h6M9 16h4",
+"יום האירוע":"M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+"AliExpress":"M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",
+"ירח דבש וחופשות":"M2 13l20-9-5 16-4-7zM22 4L13 13",
+"אחרי החתונה":"M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C10 3 6 4 7.500 7M12 7c2-4 6-3 4.500 0",
+"_late":"M12 8v5M12 17h.01M10.300 3.900L2.400 18a2 2 0 0 0 1.700 3h15.800a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0z",
+"_cal":"M4 6h16v15H4zM4 10h16M8 3v4M16 3v4",
+"_list":"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+"_clock":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+"_heart":"M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z",
+"_info":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01"
+};
+
+const ico=(k,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[k]||P._list}"/></svg>`;
+const FAM={"אולם ואירוח":"--teal","אוכל ובר":"--teal","הושבה":"--teal","צילום":"--coral","מוזיקה וריקודים":"--coral","מגנטים":"--coral","עיצוב ופרחים":"--coral","לבוש וטיפוח":"--pink","לבוש חתן":"--pink","טבעות ומתנות":"--pink","קידושין וטקס":"--indigo","הזמנות ואורחים":"--indigo","הסעות ולינה":"--indigo","תכנון וניהול":"--gold","יום האירוע":"--gold","AliExpress":"--gold","ירח דבש וחופשות":"--green","אחרי החתונה":"--green"};
+
+const col=c=>`var(${FAM[c]||"--ink"})`;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MN=["ינו׳","פבר׳","מרץ","אפר׳","מאי","יוני","יולי","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"];
+const MF=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+const $=i=>document.getElementById(i);
+const root=document.documentElement;
+let view="m",hide=false,cat="",q="",first=true,anim=true,editing=false;
+// ---------- state ----------
+let cfg={repo:REPO_DEFAULT,token:""};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem("wcfg")||"{}"))}catch(e){}
+let st={tasks:{}};
+try{const x=JSON.parse(localStorage.getItem("wstate")||"null");if(x&&x.tasks)st=x}catch(e){}
+const persist=()=>{try{localStorage.setItem("wstate",JSON.stringify(st))}catch(e){}};
+const saveCfg=()=>{try{localStorage.setItem("wcfg",JSON.stringify(cfg))}catch(e){}};
+function taskMap(){
+ const m=new Map();
+ SEED.forEach(a=>m.set(a[0],{id:a[0],c:a[1],t:a[2],d:a[3],n:a[4],s:a[5],done:false,x:false,u:0}));
+ for(const [id,e] of Object.entries(st.tasks))m.set(id,{...(m.get(id)||{}),...e,id});
+ return m;
+}
+const live=()=>[...taskMap().values()].filter(t=>!t.x);
+function mutate(id,patch){
+ const cur=taskMap().get(id)||{id,c:"",t:"",d:"",n:"",s:"ידני",done:false,x:false};
+ st.tasks[id]={...cur,...patch,u:Date.now()};
+ persist();schedulePush();
+}
+// ---------- sync ----------
+let sha=null,pushing=false,again=false,pushTimer=null;
+function setSync(k){
+ const T={local:"במכשיר בלבד",ok:"מסונכרן",saving:"שומר…",auth:"אין הרשאה, בדוק טוקן",err:"שגיאת סנכרון"};
+ $("sync").className="sync "+k;$("syncT").textContent=T[k];
+}
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const enc=s=>{let x="";new TextEncoder().encode(s).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+function api(method,path,body){
+ const h={Accept:"application/vnd.github+json"};
+ if(cfg.token)h.Authorization="Bearer "+cfg.token;
+ if(body)h["Content-Type"]="application/json";
+ return fetch("https://api.github.com/repos/"+cfg.repo+path,{method,headers:h,body:body?JSON.stringify(body):undefined,cache:"no-store"});
+}
+async function fetchRemote(){
+ const r=await api("GET","/contents/state.json?t="+Date.now());
+ if(r.status===404){sha=null;return{tasks:{}}}
+ if(!r.ok)throw r.status;
+ const j=await r.json();sha=j.sha;
+ return JSON.parse(dec(j.content));
+}
+function merge(rem){
+ let ch=false;
+ for(const [id,e] of Object.entries(rem.tasks||{})){const l=st.tasks[id];if(!l||(e.u||0)>(l.u||0)){st.tasks[id]=e;ch=true}}
+ return ch;
+}
+const needsPush=rem=>Object.entries(st.tasks).some(([id,e])=>!rem.tasks[id]||(e.u||0)>(rem.tasks[id].u||0));
+async function pull(){
+ if(!cfg.repo||pushing)return;
+ try{
+  const rem=await fetchRemote();
+  if(merge(rem)){persist();render()}
+  if(cfg.token){needsPush(rem)?await push():setSync("ok")}else setSync("local");
+ }catch(e){setSync(e===401||e===403?"auth":(cfg.token?"err":"local"))}
+}
+function schedulePush(){
+ if(!cfg.token||!cfg.repo){setSync("local");return}
+ setSync("saving");clearTimeout(pushTimer);pushTimer=setTimeout(push,1200);
+}
+async function push(){
+ if(!cfg.token||!cfg.repo){setSync("local");return}
+ if(pushing){again=true;return}
+ pushing=true;setSync("saving");
+ try{
+  for(let k=0;k<3;k++){
+   const body={message:"עדכון משימות",content:enc(JSON.stringify(st))};
+   if(sha)body.sha=sha;
+   const r=await api("PUT","/contents/state.json",body);
+   if(r.ok){const j=await r.json();sha=j.content.sha;setSync("ok");break}
+   if(r.status===409||r.status===422){const rem=await fetchRemote();if(merge(rem)){persist();render()}continue}
+   setSync(r.status===401||r.status===403||r.status===404?"auth":"err");break;
+  }
+ }catch(e){setSync("err")}
+ pushing=false;if(again){again=false;schedulePush()}
+}
+// ---------- theme ----------
+let th="";try{th=localStorage.getItem("wtheme")||""}catch(e){}
+if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+root.dataset.theme=th;
+$("theme").onclick=()=>{th=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=th;try{localStorage.setItem("wtheme",th)}catch(e){}};
+// ---------- helpers ----------
+const today=new Date();today.setHours(0,0,0,0);
+const dd=s=>new Date(s+"T00:00:00");
+const fmt=s=>{const d=dd(s);return d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear()};
+const isLate=t=>!t.done&&dd(t.d)<today;
+const mkey=t=>isLate(t)?"0late":"1"+t.d.slice(0,7);
+const thisKey="1"+today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0");
+function monthKeys(ts){
+ let y=today.getFullYear(),m=today.getMonth();
+ let ey=2027,em=6;
+ ts.forEach(t=>{const a=+t.d.slice(0,4),b=+t.d.slice(5,7)-1;if(a>ey||(a===ey&&b>em)){ey=a;em=b}});
+ const ks=[];while(y<ey||(y===ey&&m<=em)){ks.push("1"+y+"-"+String(m+1).padStart(2,"0"));m++;if(m>11){m=0;y++}}
+ return ks;
+}
+function label(k){if(k==="0late")return"באיחור – לטפל עכשיו";const [y,m]=k.slice(1).split("-");return MF[+m-1]+" "+y}
+function countUp(el,to){el.dataset.v=to;if(first&&matchMedia("(prefers-reduced-motion: no-preference)").matches){const t0=performance.now();(function s(n){const p=Math.min(1,(n-t0)/800);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(t0)}else el.textContent=to}
+const catsOf=ts=>[...new Set(ts.map(t=>t.c))].sort((a,b)=>{const A=Object.keys(FAM).indexOf(a),B=Object.keys(FAM).indexOf(b);return (A<0?99:A)-(B<0?99:B)});
+// ---------- render ----------
+function stats(){
+ const ts=live();
+ const base=ts.filter(t=>(!cat||t.c===cat)&&(!q||(t.t+t.n+t.c).includes(q)));
+ const open=ts.filter(t=>!t.done);
+ const late=open.filter(isLate).length;
+ const soon=open.filter(t=>{const d=dd(t.d);return d>=today&&(d-today)/864e5<=30}).length;
+ const days=Math.ceil((dd(WEDDING)-today)/864e5);
+ const K=[["_heart",days,"ימים לחתונה",""],["_list",open.length,"משימות פתוחות",""],["_late",late,"באיחור",late?"bad":""],["_clock",soon,"ב-30 הימים הקרובים",""]];
+ if(!$("kpis").children.length)$("kpis").innerHTML=K.map(k=>`<div class="kpi"><div class="ki">${ico(k[0],20)}</div><div><b data-v="0">0</b><span>${k[2]}</span></div></div>`).join("");
+ [...$("kpis").children].forEach((e,i)=>{e.classList.toggle("bad",K[i][3]==="bad");countUp(e.querySelector("b"),K[i][1])});
+ const pc=ts.length?Math.round((ts.length-open.length)/ts.length*100):0;
+ $("rfg").style.strokeDashoffset=194.8*(1-pc/100);$("rpc").textContent=pc+"%";
+ const cnt={};base.filter(t=>!t.done).forEach(t=>{const k=mkey(t);cnt[k]=(cnt[k]||0)+1});
+ const ks=["0late",...monthKeys(ts)];const mx=Math.max(1,...ks.map(k=>cnt[k]||0));
+ const sig=ks.join();
+ if($("load").dataset.sig!==sig){$("load").dataset.sig=sig;$("load").innerHTML=ks.map(k=>`<button class="col ${k==="0late"?"late":""} ${k===thisKey?"now":""}" data-k="${k}" aria-label="${label(k)}"><span class="n"></span><span class="bar"></span><span class="l">${k==="0late"?"באיחור":MN[+k.slice(6)-1]}</span></button>`).join("")}
+ const apply=()=>[...$("load").children].forEach((c,i)=>{const n=cnt[ks[i]]||0;c.querySelector(".n").textContent=n;c.querySelector(".bar").style.height=Math.max(3,n/mx*100)+"px";c.classList.toggle("zero",!n);c.classList.toggle("has",!!n)});
+ first?requestAnimationFrame(()=>requestAnimationFrame(apply)):apply();
+ // category chips
+ const cs=catsOf(ts);if(cat&&!cs.includes(cat))cat="";
+ const sig2=cs.join("|")+"#"+cat;
+ if($("cats").dataset.sig!==sig2){$("cats").dataset.sig=sig2;
+  $("cats").innerHTML=`<button class="chip ${cat?"":"on"}" data-c="">הכול</button>`+cs.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${esc(c)}" style="--c:${col(c)}">${ico(c,15)}${esc(c)}</button>`).join("")}
+}
+function list(){
+ const ts=live();
+ const base=ts.filter(t=>(!cat||t.c===cat)&&(!q||(t.t+t.n+t.c).includes(q)));
+ const items=base.filter(t=>!hide||!t.done);
+ const cs=catsOf(ts);
+ const groups={};
+ items.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).forEach(t=>{const k=view==="m"?mkey(t):t.c;(groups[k]=groups[k]||[]).push(t)});
+ const keys=Object.keys(groups).sort(view==="m"?undefined:(a,b)=>cs.indexOf(a)-cs.indexOf(b));
+ let h="",n=0;
+ keys.forEach(k=>{
+  const hi=k==="0late"?ico("_late",22):view==="m"?ico("_cal",22):ico(k,22);
+  h+=`<h2 id="g-${encodeURIComponent(k)}" class="${k==="0late"?"over":""}" style="--c:${view==="m"?"var(--ink)":col(k)}">${hi}${view==="m"?label(k):esc(k)}<small>${groups[k].length}</small></h2>`;
+  groups[k].forEach(t=>{
+   const diff=(dd(t.d)-today)/864e5;
+   const cls=t.done?"":diff<0?"late":diff<=30?"soon":"";
+   h+=`<label class="task ${anim?"in":""} ${t.done?"done":""}" style="--c:${col(t.c)};--i:${Math.min(n++,14)}"><input class="chk" type="checkbox" data-i="${esc(t.id)}" ${t.done?"checked":""}><div class="b"><div class="t">${esc(t.t)}</div>`+
+    (t.n?`<div class="nt">${esc(t.n)}</div>`:"")+
+    `<div class="meta"><span class="d ${cls}">${ico(cls==="late"?"_late":"_cal",14)}יעד ${fmt(t.d)}</span>${view==="m"?`<span class="cat">${ico(t.c,14)}${esc(t.c)}</span>`:""}<span>${esc(t.s)}</span></div>`+
+    `<div class="act"><button type="button" data-e="${esc(t.id)}">עריכה</button><button type="button" class="del" data-x="${esc(t.id)}">מחיקה</button></div></div></label>`;
+  });
+ });
+ $("list").innerHTML=h||'<div class="empty">אין משימות שמתאימות לסינון</div>';
+}
+function render(){stats();list();first=false}
+// ---------- events ----------
+$("info").innerHTML=ico("_info",18)+'<div><b>תאריכי ביטול באחוזה:</b> מ-16.01.2027 דמי ביטול 40%, מ-25.02.2027 60%, מ-01.05.2027 80%. ספירת אורחים סופית בכתב עד 08.06.2027, מינימום 300.</div>';
+$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;anim=true;stats();list()};
+function setView(v){view=v;document.querySelectorAll("#view button").forEach(x=>x.classList.toggle("on",x.dataset.v===v))}
+$("view").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;setView(b.dataset.v);anim=true;list()};
+$("load").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;setView("m");anim=false;list();const el=$("g-"+encodeURIComponent(b.dataset.k));if(el)el.scrollIntoView({behavior:"smooth"})};
+$("q").oninput=e=>{q=e.target.value.trim();anim=false;stats();list()};
+$("hideDone").onclick=e=>{hide=!hide;e.currentTarget.classList.toggle("on",hide);anim=false;list()};
+$("editBtn").onclick=e=>{editing=!editing;$("app").classList.toggle("editing",editing);e.currentTarget.classList.toggle("on",editing)};
+$("list").onchange=e=>{
+ if(!e.target.classList.contains("chk"))return;
+ const id=e.target.dataset.i;mutate(id,{done:e.target.checked});
+ const card=e.target.closest(".task");card.classList.remove("in");card.classList.toggle("done",e.target.checked);
+ stats();
+ if(hide&&e.target.checked){card.classList.add("gone");setTimeout(()=>{anim=false;list()},300)}
+};
+// toast / undo
+let undoFn=null,toastTimer=null;
+function toast(msg,fn){$("toastT").textContent=msg;undoFn=fn;$("toast").classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("on"),6000)}
+$("undo").onclick=()=>{if(undoFn)undoFn();undoFn=null;$("toast").classList.remove("on")};
+// edit dialog
+let editId=null;
+function openEd(id){
+ editId=id;const t=id?taskMap().get(id):null;
+ $("edT").textContent=t?"עריכת משימה":"משימה חדשה";
+ const cs=catsOf(live());
+ $("fc").innerHTML=cs.map(c=>`<option>${esc(c)}</option>`).join("")+'<option value="__new">תחום חדש…</option>';
+ $("fc").value=t?t.c:(cat||cs[0]);if($("fc").value!==(t?t.c:(cat||cs[0])))$("fc").value=cs[0];
+ $("fnw").hidden=true;$("fn").value="";
+ $("ft").value=t?t.t:"";$("fd").value=t?t.d:new Date(Date.now()+7*864e5).toISOString().slice(0,10);$("fnote").value=t?t.n:"";
+ $("ed").showModal();
+}
+$("fc").onchange=()=>{$("fnw").hidden=$("fc").value!=="__new"};
+$("addBtn").onclick=()=>openEd(null);
+$("edf").onsubmit=e=>{
+ const v=e.submitter&&e.submitter.value;if(v!=="save")return;
+ const c=$("fc").value==="__new"?$("fn").value.trim():$("fc").value;
+ const t=$("ft").value.trim(),d=$("fd").value;
+ if(!c||!t||!d){e.preventDefault();return}
+ if(editId)mutate(editId,{c,t,d,n:$("fnote").value.trim()});
+ else mutate("n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),{c,t,d,n:$("fnote").value.trim(),s:"ידני",done:false,x:false});
+ anim=false;render();
+};
+$("list").addEventListener("click",e=>{
+ const b=e.target.closest("[data-e],[data-x]");if(!b)return;
+ e.preventDefault();
+ if(b.dataset.e)openEd(b.dataset.e);
+ else{const id=b.dataset.x;const t=taskMap().get(id);mutate(id,{x:true});anim=false;render();toast("המשימה נמחקה",()=>{mutate(id,{x:false});anim=false;render()})}
+});
+// sync dialog
+$("sync").onclick=()=>{$("sr").value=cfg.repo;$("stk").value=cfg.token;$("sd").showModal()};
+$("sdf").onsubmit=e=>{
+ const v=e.submitter&&e.submitter.value;
+ if(v==="save"){cfg.repo=$("sr").value.trim()||REPO_DEFAULT;cfg.token=$("stk").value.trim();saveCfg();sha=null;setTimeout(()=>{needAll=true;pull()},50)}
+ else if(v==="clear"){cfg.token="";saveCfg();setSync("local")}
+};
+let needAll=false;
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
+setInterval(()=>{if(document.visibilityState==="visible")pull()},60000);
+setSync(cfg.token?"saving":"local");
+render();
+pull();
+</script>
+</body>
+</html>
